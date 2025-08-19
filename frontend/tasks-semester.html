@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Student Portal - Tasks</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-[4px_4px_10px_rgba(0,0,0,0.3)] z-9999 text-black shadow-lg flex flex-col">
+            <!-- Profile Section (Top) -->
+            <div class="p-4 border-b border-[rgba(0,0,0,.2)] flex items-center space-x-3 relative">
+                <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full border-2 border-[rgba(0,0,0,.1)]">
+                <div>
+                    <h1 class="text-lg font-bold truncate">John Doe</h1>
+                    <p class="text-xs text-black truncate">XII RPL 2</p>
+                </div>
+                <button id="closeBtn" class="lg:hidden absolute right-4 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex-1 overflow-y-auto py-2">
+                <!-- Personal Section -->
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase font-semibold text-black tracking-wider">Personal</h3>
+                </div>
+                <ul>
+                    <li class="mb-1">
+                        <a href="dashboard.html" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-tachometer-alt mr-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="grade.html" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-book mr-2"></i> My Grades
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="tasks.html" class="block py-2 px-4 bg-blue-100 text-blue-600 rounded mx-2">
+                            <i class="fas fa-tasks mr-2"></i> My Tasks
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-calendar-check mr-2"></i> My Attendance
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-money-bill-wave mr-2"></i> My Tuition
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- School Section -->
+                <div class="px-4 py-2 mt-4">
+                    <h3 class="text-xs uppercase font-semibold text-black tracking-wider">School</h3>
+                </div>
+                <ul>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-calendar-alt mr-2"></i> School Events
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-clock mr-2"></i> Class Timetable
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-trophy mr-2"></i> Leaderboards
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-bullhorn mr-2"></i> Announcements
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Theme + Logout Section (Bottom) -->
+            <div class="border-t border-[rgba(0,0,0,.3)] p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-sm">Theme:</span>
+                    <select class="bg-white text-black text-sm rounded px-2 py-1 border border-[rgba(0,0,0,.3)] focus:outline-none">
+                        <option>Light</option>
+                        <option selected>Dark</option>
+                        <option>System</option>
+                    </select>
+                </div>
+                <button class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded flex items-center justify-center">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Navbar -->
+            <header class="bg-white shadow-sm">
+                <div class="flex justify-between items-center p-4">
+                    <div class="flex items-center">
+                        <button id="toggleSidebar" class="text-gray-500 focus:outline-none lg:hidden">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <h2 class="ml-2 text-lg font-semibold text-gray-800">Tasks</h2>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <a href="#" class="text-gray-600 hover:text-blue-600">
+                            <i class="fas fa-bell"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 hover:text-blue-600">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <div class="relative">
+                            <button class="flex items-center focus:outline-none">
+                                <img src="https://via.placeholder.com/40" alt="User" class="w-8 h-8 rounded-full">
+                                <span class="ml-2 text-gray-700">John Doe</span>
+                                <i class="ml-1 fas fa-chevron-down text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Task Content -->
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-100">
+                <!-- Page Header -->
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Mathematics</h1>
+                    <p class="text-gray-600">MATH 301 - Prof. David Chen</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <!-- Total Tasks -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500">Total Tasks</p>
+                                <h3 class="text-3xl font-bold mt-2">24</h3>
+                                <p class="text-blue-500 text-sm mt-1">
+                                    Across all subjects
+                                </p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-tasks text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completed -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500">Completed</p>
+                                <h3 class="text-3xl font-bold mt-2">16</h3>
+                                <p class="text-green-500 text-sm mt-1">
+                                    <i class="fas fa-check-circle mr-1"></i> 67% completion
+                                </p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pending -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500">Pending</p>
+                                <h3 class="text-3xl font-bold mt-2">5</h3>
+                                <p class="text-yellow-500 text-sm mt-1">
+                                    3 due this week
+                                </p>
+                            </div>
+                            <div class="bg-yellow-100 p-3 rounded-full">
+                                <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overdue -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500">Overdue</p>
+                                <h3 class="text-3xl font-bold mt-2">3</h3>
+                                <p class="text-red-500 text-sm mt-1">
+                                    <i class="fas fa-exclamation-triangle mr-1"></i> Needs attention
+                                </p>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subject Cards -->
+                <div class="mb-6">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Tasks by Semester - XII RPL 2</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Science Card -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-all h-fit">
+                            <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-4 text-white">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-xl font-bold">January 2024 - June 2024 S1</h3>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="bg-white bg-opacity-90 text-blue-800 px-2 py-1 rounded-full text-xs font-bold">4/6</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-5">
+                                <div class="space-y-4">
+                                    <!-- Task Progress -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium">Completion Rate</span>
+                                            <span>67%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-blue-500 h-2 rounded-full" style="width: 67%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Task Stats -->
+                                    <div class="grid grid-cols-3 gap-2 text-center">
+                                        <div>
+                                            <p class="text-xs text-gray-500">Total</p>
+                                            <p class="font-bold">6</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Completed</p>
+                                            <p class="font-bold text-green-600">4</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Pending</p>
+                                            <p class="font-bold text-yellow-600">2</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 px-5 py-3 border-t border-[rgba(0,0,0,.3)] flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Next task: Oct 15</span>
+                                <a href="task-detail.html?subject=science" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    View Tasks <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Mathematics Card -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-all h-fit">
+                            <div class="bg-gradient-to-r from-purple-600 to-purple-800 p-4 text-white">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-xl font-bold">2024 September - 2024 December</h3>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="bg-white bg-opacity-90 text-purple-800 px-2 py-1 rounded-full text-xs font-bold">5/7</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-5">
+                                <div class="space-y-4">
+                                    <!-- Task Progress -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium">Completion Rate</span>
+                                            <span>71%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-purple-500 h-2 rounded-full" style="width: 71%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Task Stats -->
+                                    <div class="grid grid-cols-3 gap-2 text-center">
+                                        <div>
+                                            <p class="text-xs text-gray-500">Total</p>
+                                            <p class="font-bold">7</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Completed</p>
+                                            <p class="font-bold text-green-600">5</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Pending</p>
+                                            <p class="font-bold text-yellow-600">2</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 px-5 py-3 border-t border-[rgba(0,0,0,.3)] flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Next task: Oct 18</span>
+                                <a href="task-detail.html?subject=math" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    View Tasks <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Chemistry Card -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-all h-fit">
+                            <div class="bg-gradient-to-r from-green-600 to-green-800 p-4 text-white">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-xl font-bold">2025 January - 2025 June</h3>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="bg-white bg-opacity-90 text-green-800 px-2 py-1 rounded-full text-xs font-bold">3/5</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-5">
+                                <div class="space-y-4">
+                                    <!-- Task Progress -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium">Completion Rate</span>
+                                            <span>60%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Task Stats -->
+                                    <div class="grid grid-cols-3 gap-2 text-center">
+                                        <div>
+                                            <p class="text-xs text-gray-500">Total</p>
+                                            <p class="font-bold">5</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Completed</p>
+                                            <p class="font-bold text-green-600">3</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Pending</p>
+                                            <p class="font-bold text-yellow-600">2</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 px-5 py-3 border-t border-[rgba(0,0,0,.3)] flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Lab report due: Oct 20</span>
+                                <a href="task-detail.html?subject=chemistry" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    View Tasks <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- RPL Card -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-all h-fit">
+                            <div class="bg-gradient-to-r from-red-600 to-red-800 p-4 text-white">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-xl font-bold">2025 September - 2025 December</h3>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="bg-white bg-opacity-90 text-red-800 px-2 py-1 rounded-full text-xs font-bold">4/6</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-5">
+                                <div class="space-y-4">
+                                    <!-- Task Progress -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium">Completion Rate</span>
+                                            <span>67%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-red-500 h-2 rounded-full" style="width: 67%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Task Stats -->
+                                    <div class="grid grid-cols-3 gap-2 text-center">
+                                        <div>
+                                            <p class="text-xs text-gray-500">Total</p>
+                                            <p class="font-bold">6</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Completed</p>
+                                            <p class="font-bold text-green-600">4</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Pending</p>
+                                            <p class="font-bold text-yellow-600">2</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 px-5 py-3 border-t border-[rgba(0,0,0,.3)] flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Project due: Nov 12</span>
+                                <a href="task-detail.html?subject=rpl" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    View Tasks <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer class="bg-white border-t border-gray-200 py-4 px-6">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-600 text-sm mb-2 md:mb-0">
+                        © 2023 SMK Student Portal. All rights reserved.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-600 hover:text-blue-600 text-sm">Privacy Policy</a>
+                        <a href="#" class="text-gray-600 hover:text-blue-600 text-sm">Terms of Service</a>
+                        <a href="#" class="text-gray-600 hover:text-blue-600 text-sm">Contact</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="assets/js/sidebar.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

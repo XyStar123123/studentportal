@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Student Portal - Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-[4px_4px_10px_rgba(0,0,0,0.3)] z-9999 text-black shadow-lg flex flex-col">
+            <!-- Profile Section (Top) -->
+            <div class="p-4 border-b border-[rgba(0,0,0,.2)] flex items-center space-x-3">
+                <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full border-2 border-[rgba(0,0,0,.1)]">
+                <div>
+                    <h1 class="text-lg font-bold truncate">John Doe</h1>
+                    <p class="text-xs text-black truncate">XII RPL 2</p>
+                </div>
+            </div>
+            
+            <!-- Scrollable Navigation Links -->
+            <nav class="flex-1 overflow-y-auto py-2">
+                <!-- Personal Section -->
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase font-semibold text-black tracking-wider">Personal</h3>
+                </div>
+                <ul>
+                    <li class="mb-1">
+                        <a href="dashboard.html" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-tachometer-alt mr-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="grade.html" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-book mr-2"></i> My Grades
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-tasks mr-2"></i> My Tasks
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-calendar-check mr-2"></i> My Attendance
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-money-bill-wave mr-2"></i> My Tuition
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- School Section -->
+                <div class="px-4 py-2 mt-4">
+                    <h3 class="text-xs uppercase font-semibold text-black tracking-wider">School</h3>
+                </div>
+                <ul>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-calendar-alt mr-2"></i> School Events
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-clock mr-2"></i> Class Timetable
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-trophy mr-2"></i> Leaderboards
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a href="#" class="block py-2 px-4 hover:bg-[rgba(0,0,0,.2)] rounded mx-2">
+                            <i class="fas fa-bullhorn mr-2"></i> Announcements
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Theme + Logout Section (Bottom) -->
+            <div class="border-t border-[rgba(0,0,0,.3)] p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-sm">Theme:</span>
+                    <select class="bg-white text-black text-sm rounded px-2 py-1 border border-[rgba(0,0,0,.3)] focus:outline-none">
+                        <option>Light</option>
+                        <option selected>Dark</option>
+                        <option>System</option>
+                    </select>
+                </div>
+                <button class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded flex items-center justify-center">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Navbar -->
+            <header class="bg-white shadow-sm">
+                <div class="flex justify-between items-center p-4">
+                    <div class="flex items-center">
+                        <button class="text-gray-500 focus:outline-none lg:hidden">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <h2 class="ml-2 text-lg font-semibold text-gray-800">Dashboard</h2>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <a href="#" class="text-gray-600 hover:text-blue-600">
+                            <i class="fas fa-bell"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 hover:text-blue-600">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <div class="relative">
+                            <button class="flex items-center focus:outline-none">
+                                <img src="https://via.placeholder.com/40" alt="User" class="w-8 h-8 rounded-full">
+                                <span class="ml-2 text-gray-700">John Doe</span>
+                                <i class="ml-1 fas fa-chevron-down text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-100">
+                <!-- Page Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">My Academic Progress</h1>
+                        <p class="text-gray-600">Track your performance across all years</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm flex items-center">
+                            <i class="fas fa-download mr-2"></i> Export
+                        </button>
+                        <button class="bg-blue-600 text-white rounded-lg px-4 py-2 text-sm flex items-center">
+                            <i class="fas fa-chart-line mr-2"></i> Trends
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-semibold text-gray-800">Academic Years</h2>
+                        <div class="flex space-x-2">
+                            <button class="bg-white border border-gray-300 rounded-lg px-3 py-1 text-sm flex items-center">
+                                <i class="fas fa-sort-amount-down mr-2"></i> Sort
+                            </button>
+                            <button class="bg-white border border-gray-300 rounded-lg px-3 py-1 text-sm flex items-center">
+                                <i class="fas fa-filter mr-2"></i> Filter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Summary -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow p-4">
+                        <p class="text-gray-500 text-sm">Overall Average</p>
+                        <h3 class="text-2xl font-bold mt-1">87.5</h3>
+                        <p class="text-green-500 text-xs mt-1">
+                            <i class="fas fa-arrow-up mr-1"></i> 2.1% from last year
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-4">
+                        <p class="text-gray-500 text-sm">Best Subject</p>
+                        <h3 class="text-2xl font-bold mt-1">Math (92)</h3>
+                        <p class="text-blue-500 text-xs mt-1">
+                            <i class="fas fa-award mr-1"></i> Top 5% in class
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-4">
+                        <p class="text-gray-500 text-sm">Credits Earned</p>
+                        <h3 class="text-2xl font-bold mt-1">28/32</h3>
+                        <p class="text-yellow-500 text-xs mt-1">
+                            <i class="fas fa-clock mr-1"></i> 4 remaining
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-4">
+                        <p class="text-gray-500 text-sm">Class Rank</p>
+                        <h3 class="text-2xl font-bold mt-1">12/40</h3>
+                        <p class="text-purple-500 text-xs mt-1">
+                            <i class="fas fa-chevron-up mr-1"></i> 3 places up
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Year Cards Grid -->
+                <div class="mb-6">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Academic Subjects - XII RPL 2</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <!-- Changed to 2 columns -->
+                        <!-- Science Card -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-all">
+                            <!-- Card Header -->
+                            <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-4 text-white">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-xl font-bold">Science</h3>
+                                        <p class="text-blue-100 text-sm">SCI 401</p>
+                                    </div>
+                                    <span class="bg-white bg-opacity-90 text-blue-800 px-2 py-1 rounded-full text-xs font-bold">A+</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Body -->
+                            <div class="p-5">
+                                <div class="space-y-4">
+                                    <!-- Teacher Info -->
+                                    <div class="flex items-center">
+                                        <div class="bg-gray-100 p-2 rounded-full mr-3">
+                                            <i class="fas fa-user-graduate text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Instructor</p>
+                                            <p class="font-medium">Dr. Sarah Johnson</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Credits -->
+                                    <div class="flex flex-col">
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-gray-500">Credits:</p>
+                                            <p class="font-medium">4</p>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-gray-500">Current Score:</p>
+                                            <p class="font-medium text-green-600">98%</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Progress -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium">Progress</span>
+                                            <span>90%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 90%"></div>
+                                        </div>
+                                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                            <span>Target: 85%</span>
+                                            <span>Class Avg: 82%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Footer -->
+                            <div class="bg-gray-50 px-5 py-3 border-t border-[rgba(0,0,0,.3)] flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Next exam: Oct 15</span>
+                                <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    Details <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Mathematics Card -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-all">
+                            <!-- Card Header -->
+                            <div class="bg-gradient-to-r from-purple-600 to-purple-800 p-4 text-white">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-xl font-bold">Mathematics</h3>
+                                        <p class="text-purple-100 text-sm">MATH 301</p>
+                                    </div>
+                                    <span class="bg-white bg-opacity-90 text-purple-800 px-2 py-1 rounded-full text-xs font-bold">A</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Body -->
+                            <div class="p-5">
+                                <div class="space-y-4">
+                                    <!-- Teacher Info -->
+                                    <div class="flex items-center">
+                                        <div class="bg-gray-100 p-2 rounded-full mr-3">
+                                            <i class="fas fa-user-graduate text-purple-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Instructor</p>
+                                            <p class="font-medium">Prof. David Chen</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Credits -->
+                                    <div class="flex flex-col">
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-gray-500">Credits:</p>
+                                            <p class="font-medium">4</p>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-gray-500">Current Score:</p>
+                                            <p class="font-medium text-green-600">98%</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Progress -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium">Progress</span>
+                                            <span>88%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 88%"></div>
+                                        </div>
+                                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                            <span>Target: 90%</span>
+                                            <span>Class Avg: 85%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Footer -->
+                            <div class="bg-gray-50 px-5 py-3 border-t border-[rgba(0,0,0,.3)] flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Assignment due: Oct 10</span>
+                                <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    Details <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Chemistry Card -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-all">
+                            <!-- Card Header -->
+                            <div class="bg-gradient-to-r from-green-600 to-green-800 p-4 text-white">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-xl font-bold">Chemistry</h3>
+                                        <p class="text-green-100 text-sm">CHEM 302</p>
+                                    </div>
+                                    <span class="bg-white bg-opacity-90 text-green-800 px-2 py-1 rounded-full text-xs font-bold">B+</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Body -->
+                            <div class="p-5">
+                                <div class="space-y-4">
+                                    <!-- Teacher Info -->
+                                    <div class="flex items-center">
+                                        <div class="bg-gray-100 p-2 rounded-full mr-3">
+                                            <i class="fas fa-user-graduate text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-500">Instructor</p>
+                                            <p class="font-medium">Dr. Lisa Wong</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Credits -->
+                                    <div class="flex flex-col">
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-gray-500">Credits:</p>
+                                            <p class="font-medium">4</p>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-gray-500">Current Score:</p>
+                                            <p class="font-medium text-green-600">98%</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Progress -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-medium">Progress</span>
+                                            <span>82%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 82%"></div>
+                                        </div>
+                                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                            <span>Target: 80%</span>
+                                            <span>Class Avg: 78%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Footer -->
+                            <div class="bg-gray-50 px-5 py-3 border-t border-[rgba(0,0,0,.3)] flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Lab report due: Oct 12</span>
+                                <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    Details <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Add more subject cards as needed -->
+                    </div>
+                </div>
+                
+                <!-- Performance Trends Section -->
+            </main>
+
+            <!-- Footer -->
+            <footer class="bg-white border-t border-gray-200 py-4 px-6">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-600 text-sm mb-2 md:mb-0">
+                        © 2023 SMK Student Portal. All rights reserved.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-600 hover:text-blue-600 text-sm">Privacy Policy</a>
+                        <a href="#" class="text-gray-600 hover:text-blue-600 text-sm">Terms of Service</a>
+                        <a href="#" class="text-gray-600 hover:text-blue-600 text-sm">Contact</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
